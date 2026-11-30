@@ -35,9 +35,9 @@ For $K, J \subset S^3$, We define the cobordism distance as $d_C(K, J) = g_4(K\#
     $d_C(K, J)$ & $O$ & $3_1$ & $4_1$ & $5_1$ & $5_2$ \\
     \midrule
     $O$         & 0   & 1     & 1     & 2     & 1     \\
-    $3_1$       & .   & 0     & x     & 1     & x     \\
-    $4_1$       & .   & .     & 0     & x     & x     \\
-    $5_1$       & .   & .     & .     & 0     & x     \\
+    $3_1$       & .   & 0     & \leq1 & 1     & \leq1 \\
+    $4_1$       & .   & .     & 0     & \leq2 & x     \\
+    $5_1$       & .   & .     & .     & 0     & \leq2 \\
     $5_2$       & .   & .     & .     & .     & 0     \\
     \bottomrule
   \end{tabular}
@@ -122,6 +122,10 @@ Thus,
 \begin{align*}
     \left|\, g_4(K) - g_4(J) \,\right| \leq g_4(K \# \overline{J}) \leq g_4(K) + g_4(J) \quad \square
 \end{align*}
+
+\section{Torus Knots}
+
+A Torus knot, given in the form $T(p, q)$, is a knot formed on the surface of a torus. These knots are known to have 4-genus $\dfrac{(p-1)(q-1)}{2}$.
 
 %--BIBLIOGRAPHY--%
 %--\begin{thebibliography}{99}--%
