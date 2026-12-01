@@ -1,10 +1,12 @@
 \documentclass[10pt]{article}
 \usepackage{fullpage}
+\usepackage{amsthm}
 \usepackage{amsmath, amssymb}
 \usepackage{mathtools}
 \usepackage{setspace}
 \usepackage{booktabs}
 \usepackage{tikz-cd}
+\newtheorem{theorem}{Theorem}[section]
 \doublespacing
 
 \begin{document}
@@ -25,7 +27,7 @@
 %--INTRODUCTION--%
 \section{Table}
 
-For $K, J \subset S^3$, We define the cobordism distance as $d_C(K, J) = g_4(K\#-J)$. This collapses to a metric in $\mathcal{C}$
+For $K, J \subset S^3$, We define the cobordism distance as $d_C(K, J) = g_4(K\#-J)$. This collapses to a metric in $\mathbb{N}$
 
 \begin{table}[htbp]
   \centering
@@ -34,11 +36,11 @@ For $K, J \subset S^3$, We define the cobordism distance as $d_C(K, J) = g_4(K\#
     \toprule
     $d_C(K, J)$ & $O$ & $3_1$ & $4_1$ & $5_1$ & $5_2$ \\
     \midrule
-    $O$         & 0   & 1     & 1     & 2     & 1     \\
-    $3_1$       & .   & 0     & x     & 1     & x     \\
-    $4_1$       & .   & .     & 0     & x     & x     \\
-    $5_1$       & .   & .     & .     & 0     & x     \\
-    $5_2$       & .   & .     & .     & .     & 0     \\
+    $O$         & 0     & 1     & 1       & 2       & 1       \\
+    $3_1$       & .     & 0     & 1       & 1       & 1       \\
+    $4_1$       & .     & .     & 0       & $\leq2$ & 1       \\
+    $5_1$       & .     & .     & .       & 0       & $\leq2$ \\
+    $5_2$       & .     & .     & .       & .       & 0       \\
     \bottomrule
   \end{tabular}
   \caption{Concordance distance $d_C(K, J)$ for prime knots up to 5 crossings.}
@@ -103,26 +105,86 @@ K^r \# \overline{J} \arrow[u, "r"]
 \section{A Lower Bound}
 
 We know that the Cobordism Distance is subadditive, i.e.
-$g_4(K\#J) \leq g_4(K) + g_4(J)$. From here we can show
-\begin{align*}
-    g_4(K) &= g_4(K \# \overline{J} \# J) \\
-    \implies g_4(K) &\leq g_4(K \# \overline{J}) + g_4(J) \\
-    \implies g_4(K) - g_4(J) &\leq g_4(K \# \overline{J}) \quad \blacksquare \\
-\end{align*}
-Similarly,
-\begin{align*}
-    g_4(J) &= g_4(J \# \overline{K} \# K) \\
-    \implies g_4(J) &\leq g_4(J \# \overline{K}) + g_4(K) \\
-    \implies g_4(J) - g_4(K) &\leq g_4(J \# \overline{K}) \\
-    &= g_4(\overline{J \# \overline{K}}) \\
-    &= g_4(\overline{J} \# K) \\
-    &= g_4(K \# \overline{J}) \quad \blacksquare
-\end{align*}
-Thus,
-\begin{align*}
-    \left|\, g_4(K) - g_4(J) \,\right| \leq g_4(K \# \overline{J}) \leq g_4(K) + g_4(J) \quad \square
-\end{align*}
+$g_4(K\#J) \leq g_4(K) + g_4(J)$. We want to construct a lower bound as well.
 
+\begin{theorem}
+    $\left|\, g_4(K) - g_4(J) \,\right| \leq g_4(K \# \overline{J})$
+\end{theorem}
+
+\begin{proof}
+    \begin{align*}
+        g_4(K) &= g_4(K \# \overline{J} \# J) \\
+        \implies g_4(K)&\leq g_4(K \# \overline{J}) + g_4(J) \\
+        \implies g_4(K) - g_4(J) &\leq g_4(K \# \overline{J}) \quad \blacksquare \\
+    \end{align*}
+    Similarly,
+    \begin{align*}
+        g_4(J) &= g_4(J \# \overline{K} \# K) \\
+        \implies g_4(J) &\leq g_4(J \# \overline{K}) + g_4(K) \\
+        \implies g_4(J) - g_4(K) &\leq g_4(J \# \overline{K}) \\
+        &= g_4(\overline{J \# \overline{K}}) \\
+        &= g_4(\overline{J} \# K) \\
+        &= g_4(K \# \overline{J}) \quad \blacksquare
+    \end{align*}
+    Thus,
+    \begin{align*}
+        \left|\, g_4(K) - g_4(J) \,\right| \leq g_4(K \# \overline{J}) \leq g_4(K) + g_4(J) 
+    \end{align*}
+\end{proof}
+
+\section{Torus Knots}
+
+A Torus knot, given in the form $T(p, q)$, is a knot formed on the surface of a torus. The $(p,q)$-torus knot winds $q$ times around a circle in the interior of the torus, and $p$ times around its axis of rotational symmetry. These knots are known to have 4-genus $\dfrac{(p-1)(q-1)}{2}$ and it is also known that $T(p,q)=T(q,p)$.
+
+Each of the $p$ winds requires one of the strands to cross over each of the others in succession, creating $q-1$ crossings. The naive approach to undo one of these winds---thus moving from $T(p,q)$ to $T(p-1,q)$---requires $q-1$ saddle moves, one for each crossing. Since the knot starts and ends as a single piece, there have been an equal number of fission and fusion saddle moves, adding $\dfrac{q-1}{2}$ to the genus. This can be done repeatedly, so moving from $T(p,q)$ to $T(p-n,q)$ increases the genus by $\dfrac{n(q-1)}{2}$.
+
+\begin{theorem}
+Given torus knots $T(a,q)$ and $T(b,q)$, the distance between them is optimal
+\end{theorem}
+
+\begin{proof}
+    We have 
+
+    \begin{align*}
+         \left|\, g_4(K) - g_4(J) \,\right| \,\leq\, g_4(K \# \overline{J})
+    \end{align*}
+    
+    from Theorem 3.1, giving us our optimal value. Using our known formula for torus knots and $n=a-b$, we get
+    
+    \begin{align*}
+        &\dfrac{(a-b)(q-1)}{2} \\
+        =\quad&\dfrac{((a-1)-(b-1))(q-1)}{2} \\
+        =\quad&\dfrac{(a-1)(q-1)}{2}-\dfrac{(b-1)(q-1)}{2} \\
+        =\quad&g_4(T(a,q)) -g_4(T(b,q))
+    \end{align*}
+    
+    Showing the distance is optimal
+\end{proof}
+
+\newpage
+\section{Slice Contradiction with the Alexander Polynomial}
+    The Determinant of the Alexander Polynomial of a slice knot is a square number, so the contrapositive can be used to rule out cases.
+\subsection{$3_1\,\#\,4_1$}
+\begin{align*}
+    \Delta(t)&=(t-1+t^{-1})(t+3-t^{-1}) = -x^{-2}+4x^{-1}-5+4x-x^{2} \\
+    \Delta(-1)&=-1-4-5-4-1=-15
+\end{align*}
+Therefore $d_c(3_1, 4_1)=1$
+
+\subsection{$3_1\,\#\,5_2$}
+\begin{align*}
+    \Delta(t)&=(t-1+t^{-1})(t^2-t+1-t^{-1}+t^{-2}) = x^{-3} - 2x^{-2} + 3x^{-1} - 3 + 3x - 2x^2 + x^3 \\
+    \Delta(-1)&=-1-2-3-3-3-2-1=-15
+\end{align*}
+Therefore $d_c(3_1, 5_2)=1$
+
+\subsection{$4_1\,\#\,5_2$}
+\begin{align*}
+    \Delta(t)&=(t+3-t^{-1})(t^2-t+1-t^{-1}+t^{-2}) = 2x^{-2}-5x^{-1}+7-5x+2x^{2} \\
+    \Delta(-1)&=2+5+7+5+2=21
+\end{align*}
+Therefore $d_c(4_1, 5_2)=1$
+    
 %--BIBLIOGRAPHY--%
 %--\begin{thebibliography}{99}--%
 
